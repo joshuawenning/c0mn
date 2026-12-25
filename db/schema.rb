@@ -74,14 +74,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_13_210000) do
     t.string "ip_address"
     t.datetime "updated_at", null: false
     t.string "user_agent"
-    t.integer "user_id", null: false
+    t.bigint "user_id", null: false
     t.index ["user_id"], name: "index_sessions_on_user_id"
   end
 
   create_table "taggings", force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.integer "entry_id", null: false
-    t.integer "tag_id", null: false
+    t.bigint "entry_id", null: false
+    t.bigint "tag_id", null: false
     t.datetime "updated_at", null: false
     t.index ["entry_id", "tag_id"], name: "index_taggings_on_entry_id_and_tag_id", unique: true
     t.index ["tag_id"], name: "index_taggings_on_tag_id"
