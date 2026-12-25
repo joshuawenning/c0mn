@@ -1,4 +1,8 @@
 Rails.application.routes.draw do
+  get "/.well-known/railsguild-verify.txt", to: proc {
+    [ 200, { "content-type" => "text/plain", "cache-control" => "no-store" }, [ "zADCeR9gRxd9MsTQusDR8XRk" ] ]
+  }
+
   get "login", to: "sessions#new", as: :new_session
   post "login", to: "sessions#create", as: :session
   delete "logout", to: "sessions#destroy", as: :logout
