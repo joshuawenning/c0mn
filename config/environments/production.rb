@@ -84,7 +84,12 @@ Rails.application.configure do
   config.active_record.attributes_for_inspect = [ :id ]
 
   # Enable DNS rebinding protection and other `Host` header attacks.
-  config.hosts = [ "c0mn.com", "www.c0mn.com" ]
+  # Laravel Cloud serves the app on its own hostname, and preview environments
+  # use APP_URL. An unlisted host is rejected with an empty 403.
+  config.hosts = [ "c0mn.com", "www.c0mn.com", "c0mn.laravel.cloud" ]
+  if ENV["APP_URL"].present?
+    config.hosts << URI.parse(ENV["APP_URL"]).host
+  end
 
   # Skip DNS rebinding protection for the default health check endpoint.
   config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
