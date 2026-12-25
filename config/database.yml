@@ -20,21 +20,20 @@ test:
   <<: *default
   database: storage/test.sqlite3
 
-# Store production database in the storage/ directory, which by default
-# is mounted as a persistent Docker volume in config/deploy.yml.
+# Laravel Cloud injects DATABASE_URL, CACHE_DATABASE_URL, QUEUE_DATABASE_URL,
+# and CABLE_DATABASE_URL. Do not set url: here — an explicit URL takes
+# precedence over those variables. Development and test stay on sqlite3 above.
 production:
-  primary:
-    <<: *default
-    database: storage/production.sqlite3
+  primary: &primary_production
+    adapter: mysql2
+    encoding: utf8mb4
+    max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
   cache:
-    <<: *default
-    database: storage/production_cache.sqlite3
+    <<: *primary_production
     migrations_paths: db/cache_migrate
   queue:
-    <<: *default
-    database: storage/production_queue.sqlite3
+    <<: *primary_production
     migrations_paths: db/queue_migrate
   cable:
-    <<: *default
-    database: storage/production_cable.sqlite3
+    <<: *primary_production
     migrations_paths: db/cable_migrate

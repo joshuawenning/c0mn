@@ -6,6 +6,12 @@ gem "rails", "~> 8.1.3", ">= 8.1.3.1"
 gem "propshaft"
 # Use sqlite3 as the database for Active Record
 gem "sqlite3", ">= 2.1"
+
+# Laravel Cloud attaches MySQL and injects a mysql2:// DATABASE_URL.
+# Kept out of development/test so local boots still use sqlite3.
+group :production do
+  gem "mysql2", "~> 0.5"
+end
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", ">= 5.0"
 # Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
